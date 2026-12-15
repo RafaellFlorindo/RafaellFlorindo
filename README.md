@@ -1,58 +1,89 @@
-<h1 align="center">Hi, I'm Rafael Florindo 👋</h1>
+<div align="center">
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=6366F1&center=true&vCenter=true&width=600&lines=Automation+%26+AI+Engineer;GoHighLevel+%C2%B7+n8n+%C2%B7+AI+agents;I+build+systems+that+run+themselves." alt="Automation & AI Engineer"/>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/banner.svg">
+  <img src="assets/light/banner.svg" alt="Rafael Florindo — Automation & AI Engineer. I engineer the system behind the operation." width="100%">
+</picture>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/rafael-florindo"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="mailto:rafaelflorindodev@gmail.com"><img src="https://img.shields.io/badge/Email-6366F1?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-</p>
+<a href="https://www.linkedin.com/in/rafael-florindo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/btn-linkedin.svg"><img src="assets/light/btn-linkedin.svg" alt="LinkedIn" height="44"></picture></a>
+<a href="mailto:rafaelflorindodev@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/btn-email.svg"><img src="assets/light/btn-email.svg" alt="Email" height="44"></picture></a>
+<a href="https://github.com/RafaellFlorindo?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/btn-repos.svg"><img src="assets/light/btn-repos.svg" alt="Repositories" height="44"></picture></a>
 
----
+</div>
 
-### 🧑‍💻 About me
+I build the systems that let an operation run itself: AI agents that book and route leads, CRMs that live inside WhatsApp, and automations that replace a team's manual busywork. Day to day I'm an automation engineer and GoHighLevel specialist. On the side I ship my own SaaS products, and I'm finishing a Computer Science degree with research on generative AI and code reuse.
 
-I build the systems behind sales and operations: CRMs, AI agents and automations that keep running without someone babysitting them. I work on both sides, fast delivery in no-code platforms and real code when the platform isn't enough.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/metrics.svg">
+  <img src="assets/light/metrics.svg" alt="694 tests · 17 production workflows · ~30 calendars routed by AI agents · 55.8% faster with AI (p = 0.0017)" width="100%">
+</picture>
 
-- 🏢 GoHighLevel & Automation Specialist at **High Ticket Club**
-- 🎙️ Host of the daily live **Office Hours** for the HTC community
-- 🎓 Finishing my Computer Science degree at **Univértix**
-- 🌎 Based in Minas Gerais, Brazil · I speak Portuguese and English
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-01.svg">
+  <img src="assets/light/h-01.svg" alt="01 — What I do" width="100%">
+</picture>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/capabilities.svg">
+  <img src="assets/light/capabilities.svg" alt="Capabilities" width="100%">
+</picture>
 
-### ⚡ What I do
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-02.svg">
+  <img src="assets/light/h-02.svg" alt="02 — Selected work" width="100%">
+</picture>
 
-| Area | What I build |
-| :-- | :-- |
-| 🤖 **AI agents** | WhatsApp and voice agents that qualify leads and book appointments |
-| 🧩 **CRM architecture** | GoHighLevel accounts, pipelines, calendars and snapshots built to scale |
-| 🔗 **Integrations** | n8n workflows, webhooks and APIs connecting everything to the CRM |
-| 🛠️ **Product engineering** | SaaS and internal tools in TypeScript, Python and Postgres |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/work.svg">
+  <img src="assets/light/work.svg" alt="Selected work: Escaluz, SOF Jurídico, ZapCRM, HTC Ops, Growth Dialer, Gravação Automática" width="100%">
+</picture>
 
----
+- **[Escaluz](https://escaluz.com)** — SaaS in production. Next.js, Prisma, Supabase, Stripe, OpenAI.
+- **[ZapCRM](https://github.com/RafaellFlorindo/ZapCRM)** — a CRM that lives inside WhatsApp Web (Chrome extension, Manifest V3).
+- **[Growth Dialer](https://github.com/RafaellFlorindo/Growth-Dealer)** — outbound dialer, in beta.
 
-### 🧰 Tech stack
+Client and agency work lives in private repositories.
 
-**Automation & AI**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-03.svg">
+  <img src="assets/light/h-03.svg" alt="03 — Research" width="100%">
+</picture>
 
-<img src="https://img.shields.io/badge/GoHighLevel-1e293b?style=flat-square" alt="GoHighLevel"/> <img src="https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white" alt="n8n"/> <img src="https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code"/> <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI"/> <img src="https://img.shields.io/badge/Twilio-F22F46?style=flat-square&logo=twilio&logoColor=white" alt="Twilio"/> <img src="https://img.shields.io/badge/WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white" alt="WhatsApp"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/research.svg">
+  <img src="assets/light/research.svg" alt="Research: developers using Copilot finished 55.8% faster (n = 35 + 35), poster at FAVE 2026" width="100%">
+</picture>
 
-**Code & infra**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-04.svg">
+  <img src="assets/light/h-04.svg" alt="04 — Toolkit" width="100%">
+</picture>
 
-<img src="https://skillicons.dev/icons?i=ts,js,py,react,nextjs,nodejs,tailwind,postgres,supabase,prisma,docker,vercel,cloudflare,githubactions&perline=14" alt="Tech stack"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/toolkit.svg">
+  <img src="assets/light/toolkit.svg" alt="Toolkit" width="100%">
+</picture>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/h-05.svg">
+  <img src="assets/light/h-05.svg" alt="05 — How I work" width="100%">
+</picture>
 
-### 🔭 Right now
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/workflow.svg">
+  <img src="assets/light/workflow.svg" alt="Workflow: Context → Orchestrate → Implement → Verify → Guardrails" width="100%">
+</picture>
 
-- 📚 Wrapping up my thesis on AI-assisted development: devs using Copilot finished **55.8% faster**, but code quality didn't improve significantly
-- 🚀 Building my own SaaS products on top of GoHighLevel
-- 💬 Ask me about **GoHighLevel, n8n, AI agents or CRM automation**
+<div align="center">
 
----
+**Have an operation that should run itself? Let's talk.**
 
-<p align="center">
-  <i>Have an operation that should run itself? Let's talk.</i>
-</p>
+<a href="https://www.linkedin.com/in/rafael-florindo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/cta-linkedin.svg"><img src="assets/light/cta-linkedin.svg" alt="Connect on LinkedIn" height="52"></picture></a>
+<a href="mailto:rafaelflorindodev@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/cta-email.svg"><img src="assets/light/cta-email.svg" alt="Send an email" height="52"></picture></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/outro.svg">
+  <img src="assets/light/outro.svg" alt="End of transmission" width="100%">
+</picture>
+
+</div>
