@@ -1,7 +1,8 @@
 """Generates every SVG in ../assets/{dark,light}. Run: python3 scripts/build_assets.py
 
 The whole profile is skinned from THEMES below. To change the accent colour,
-edit ACCENT (and ACCENT_SOFT / ON_ACCENT) in both themes and re-run.
+edit ACCENT (solid details) and G1/G2 (the gradient used on highlights)
+in both themes and re-run. Highlights reference GRAD = url(#acc).
 """
 from html import escape
 from pathlib import Path
@@ -12,17 +13,18 @@ THEMES = {
     "dark": dict(
         BG="#0B0B0D", PANEL="#121215", RAISED="#18181C", LINE="#232329", STROKE="#30303A",
         TEXT="#F4F4F5", MUTED="#A1A1AA", DIM="#5C5C66",
-        ACCENT="#FF6B35", ACCENT_SOFT="#FF9A70", ON_ACCENT="#160A04", ON_ACCENT_MUTED="#5C2610",
-        GLOW=0.20, GRID=0.06,
+        ACCENT="#A78BFA", ACCENT_SOFT="#67E8F9", ON_ACCENT="#0B0B0D", ON_ACCENT_MUTED="#1F1B33",
+        G1="#8B5CF6", G2="#22D3EE", GLOW=0.13, GRID=0.05,
     ),
     "light": dict(
         BG="#FFFFFF", PANEL="#FAFAFA", RAISED="#F4F4F5", LINE="#E4E4E7", STROKE="#D4D4D8",
         TEXT="#18181B", MUTED="#52525B", DIM="#A1A1AA",
-        ACCENT="#EA580C", ACCENT_SOFT="#C2410C", ON_ACCENT="#FFFFFF", ON_ACCENT_MUTED="#FFE1D1",
-        GLOW=0.10, GRID=0.09,
+        ACCENT="#7C3AED", ACCENT_SOFT="#0891B2", ON_ACCENT="#FFFFFF", ON_ACCENT_MUTED="#EDE9FE",
+        G1="#7C3AED", G2="#0891B2", GLOW=0.08, GRID=0.08,
     ),
 }
 P = {}  # active palette, set per theme in main()
+GRAD = "url(#acc)"
 
 SANS = "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace"
@@ -41,7 +43,8 @@ def svg(w, h, title, body, defs=""):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
         f'role="img" aria-label="{escape(title)}">\n<title>{escape(title)}</title>\n{BASE_STYLE}\n'
-        f"<defs>{defs}</defs>\n{body}\n</svg>\n"
+        f'<defs><linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{P["G1"]}"/>'
+        f'<stop offset="1" stop-color="{P["G2"]}"/></linearGradient>{defs}</defs>\n{body}\n</svg>\n'
     )
 
 
@@ -92,11 +95,12 @@ def chip(x, y, label, size=11, h=26, strong=False):
     ), w
 
 
-def glow_def(gid, cx, cy, r):
+def glow_def(gid, cx, cy, r, color=None):
+    c = color or P["G1"]
     return (
         f'<radialGradient id="{gid}" cx="{cx}" cy="{cy}" r="{r}" gradientUnits="userSpaceOnUse">'
-        f'<stop offset="0" stop-color="{P["ACCENT"]}" stop-opacity="{P["GLOW"]}"/>'
-        f'<stop offset="1" stop-color="{P["ACCENT"]}" stop-opacity="0"/></radialGradient>'
+        f'<stop offset="0" stop-color="{c}" stop-opacity="{P["GLOW"]}"/>'
+        f'<stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>'
     )
 
 
@@ -108,7 +112,7 @@ def hero():
         f'<circle cx="1" cy="1" r="1" fill="{P["TEXT"]}" fill-opacity="{P["GRID"]}"/></pattern>'
         f'<clipPath id="frame"><rect width="{W}" height="{H}" rx="18"/></clipPath>'
         + glow_def("glow", 910, 260, 380)
-        + glow_def("glow2", 120, 120, 300)
+        + glow_def("glow2", 120, 120, 300, P["G2"])
     )
 
     bw, bh = 230, 72
@@ -153,7 +157,7 @@ def hero():
         tc = P["ON_ACCENT"] if won else P["TEXT"]
         sc = P["ON_ACCENT_MUTED"] if won else P["MUTED"]
         inner = (
-            card(x, y, bw, bh, 12, P["ACCENT"] if won else P["PANEL"], P["ACCENT"] if won else P["STROKE"])
+            card(x, y, bw, bh, 12, GRAD if won else P["PANEL"], GRAD if won else P["STROKE"])
             + t(x + 18, y + 31, title, 13, tc, 700, mono=True, ls=1.5)
             + t(x + 18, y + 53, sub, 12, sc, 400, mono=True)
             + t(x + bw - 16, y + 31, f"0{i + 1}", 11, sc, 400, mono=True, anchor="end")
@@ -169,7 +173,7 @@ def hero():
         fade_in(t(70, 194, "Rafael", 88, P["TEXT"], 800, ls=-3.5), 0.1)
         + fade_in(
             f'<text x="70" y="282" font-size="88" font-weight="800" fill="{P["TEXT"]}" letter-spacing="-3.5">Florindo'
-            f'<tspan fill="{P["ACCENT"]}">.</tspan></text>',
+            f'<tspan fill="{P["G2"]}">.</tspan></text>',
             0.25,
         )
         + fade_in(t(73, 330, "I engineer the system behind the operation.", 22, P["TEXT"], 600, ls=-0.3), 0.45)
@@ -199,6 +203,7 @@ def hero():
         f'<g clip-path="url(#frame)"><rect width="{W}" height="{H}" fill="{P["BG"]}"/>'
         f'<rect width="{W}" height="{H}" fill="url(#dots)"/>'
         f'<rect width="{W}" height="{H}" fill="url(#glow)"/><rect width="{W}" height="{H}" fill="url(#glow2)"/>'
+        f'<rect width="{W}" height="3" fill="{GRAD}"/>'
         f"{top}{name}{wires}{boxes}{packets}{bottom}</g>"
         f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="none" stroke="{P["LINE"]}"/>'
     )
@@ -229,7 +234,7 @@ def metrics():
             + (f'<tspan fill="{P["ACCENT"]}" font-size="34" dx="3">{unit}</tspan>' if unit else "")
             + "</text>"
             + t(x + 22, 124, sub, 12, P["DIM"], 400, mono=True)
-            + f'<rect x="{x + 22}" y="{H - 9}" height="2" rx="1" width="{cw - 44:.1f}" fill="{P["ACCENT"]}">'
+            + f'<rect x="{x + 22}" y="{H - 9}" height="2" rx="1" width="{cw - 44:.1f}" fill="{GRAD}">'
             + grow("width", f"{cw - 44:.1f}", 0.3 + i * 0.15, 1.2) + "</rect>"
         )
         body += fade_in(inner, 0.1 + i * 0.15)
@@ -255,7 +260,7 @@ def header(num, title, note):
         + t(17, 38.5, num, 12, P["ACCENT"], 700, mono=True, anchor="middle")
         + t(46, 42, title, 22, P["TEXT"], 800, ls=1.2)
         + f'<line x1="{lx:.1f}" y1="34" x2="{W}" y2="34" stroke="{P["LINE"]}"/>'
-        + f'<rect x="{lx:.1f}" y="33" width="80" height="2" fill="{P["ACCENT"]}">'
+        + f'<rect x="{lx:.1f}" y="33" width="80" height="2" fill="{GRAD}">'
         f'<animate attributeName="x" from="{lx:.1f}" to="{W - 80}" dur="4s" repeatCount="indefinite"/>'
         f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="4s" repeatCount="indefinite"/></rect>'
         + t(W, 60, note, 11, P["DIM"], 400, mono=True, anchor="end", ls=0.5)
@@ -341,7 +346,7 @@ def research():
     conv, cop = 160.89, 71.17
     bars = ""
     for i, (label, val, color, tc) in enumerate(
-        [("CONVENTIONAL", conv, P["DIM"], P["TEXT"]), ("WITH COPILOT", cop, P["ACCENT"], P["ACCENT"])]
+        [("CONVENTIONAL", conv, P["DIM"], P["TEXT"]), ("WITH COPILOT", cop, GRAD, P["ACCENT"])]
     ):
         y = 116 + i * 62
         w = max_w * val / conv
@@ -356,7 +361,7 @@ def research():
     side = (
         f'<line x1="{r - 32}" y1="100" x2="{r - 32}" y2="{H - 40}" stroke="{P["LINE"]}"/>'
         + t(r, 116, "MEAN COMPLETION TIME", 11, P["MUTED"], 500, mono=True, ls=1.2)
-        + f'<text x="{r - 4}" y="180" font-size="66" font-weight="800" fill="{P["ACCENT"]}" letter-spacing="-3">−55.8<tspan font-size="36">%</tspan></text>'
+        + f'<text x="{r - 4}" y="180" font-size="66" font-weight="800" fill="{GRAD}" letter-spacing="-3">−55.8<tspan font-size="36">%</tspan></text>'
         + t(r, 210, "p = 0.0017 · n = 35 + 35", 13, P["TEXT"], 500, mono=True)
         + t(r, 242, "Functional tests: +7 p.p.", 13, P["MUTED"], 400, mono=True)
         + t(r, 262, "not statistically significant", 13, P["DIM"], 400, mono=True)
@@ -423,8 +428,8 @@ def workflow():
         x = i * (cw + gap)
         last = i == n - 1
         inner = (
-            card(x, 56, cw, H - 56, 14, stroke=P["ACCENT"] if last else P["LINE"])
-            + f'<circle cx="{x + cw / 2:.1f}" cy="32" r="15" fill="{P["ACCENT"] if last else P["BG"]}" stroke="{P["ACCENT"]}" stroke-width="1.5"/>'
+            card(x, 56, cw, H - 56, 14, stroke=GRAD if last else P["LINE"])
+            + f'<circle cx="{x + cw / 2:.1f}" cy="32" r="15" fill="{GRAD if last else P["BG"]}" stroke="{GRAD if last else P["ACCENT"]}" stroke-width="1.5"/>'
             + t(x + cw / 2, 36, f"0{i + 1}", 11, P["ON_ACCENT"] if last else P["ACCENT"], 700, mono=True, anchor="middle")
             + t(x + 20, 92, title, 13, P["TEXT"], 700, mono=True, ls=1.2)
             + "".join(t(x + 20, 120 + j * 20, ln, 13, P["MUTED"]) for j, ln in enumerate(lines))
@@ -447,8 +452,8 @@ def button(label, primary):
     size = 12
     h = 44 if primary or label.startswith(("CONNECT", "SEND")) else 38
     w = round(len(label) * size * 0.72 + 70)
-    fill = P["ACCENT"] if primary else P["PANEL"]
-    stroke = P["ACCENT"] if primary else P["STROKE"]
+    fill = GRAD if primary else P["PANEL"]
+    stroke = GRAD if primary else P["STROKE"]
     tc = P["ON_ACCENT"] if primary else P["TEXT"]
     ac = P["ON_ACCENT"] if primary else P["ACCENT"]
     body = (
@@ -463,7 +468,7 @@ def footer():
     W, H = 1200, 120
     body = (
         f'<line x1="0" y1="40" x2="{W}" y2="40" stroke="{P["LINE"]}"/>'
-        f'<rect x="0" y="39" width="140" height="2" fill="{P["ACCENT"]}">'
+        f'<rect x="0" y="39" width="140" height="2" fill="{GRAD}">'
         f'<animate attributeName="x" from="-140" to="{W}" dur="5s" repeatCount="indefinite"/></rect>'
         + t(W / 2, 82, "END OF TRANSMISSION", 12, P["MUTED"], 500, mono=True, anchor="middle", ls=4)
         + f'<rect x="{W / 2 + 106}" y="71" width="8" height="13" fill="{P["ACCENT"]}" class="pulse"/>'

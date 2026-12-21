@@ -7,6 +7,6 @@
   .pulse { animation: pulse 1.6s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
-<defs></defs>
-<rect x=".5" y=".5" width="181" height="43" rx="22.0" fill="#FAFAFA" stroke="#D4D4D8"/><text x="24.0" y="26.3" class="m" font-size="12" font-weight="700" fill="#18181B" text-anchor="start" letter-spacing="1">SEND AN EMAIL</text><text x="160.0" y="26.8" class="m" font-size="14" font-weight="700" fill="#EA580C" text-anchor="end" letter-spacing="0">↗</text>
+<defs><linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#0891B2"/></linearGradient></defs>
+<rect x=".5" y=".5" width="181" height="43" rx="22.0" fill="#FAFAFA" stroke="#D4D4D8"/><text x="24.0" y="26.3" class="m" font-size="12" font-weight="700" fill="#18181B" text-anchor="start" letter-spacing="1">SEND AN EMAIL</text><text x="160.0" y="26.8" class="m" font-size="14" font-weight="700" fill="#7C3AED" text-anchor="end" letter-spacing="0">↗</text>
 </svg>
